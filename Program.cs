@@ -1,9 +1,8 @@
 ﻿
 /*
- * Author: Victor Baez
- * Date: December 10, 2026
- * Description: A Top 10 Scoreboard that allows users to
- * enter usernames and scores. New scores are automatically
+ * Student: Victor Baez
+ * Date: December, 10, 2026
+ * A Top 10 Scoreboard that lets usersenter usernames and scores, new scores are automatically
  * organized from highest to lowest.
  */
 
@@ -13,7 +12,7 @@ class Program
 {
     static void Main()
     {
-        // Initial usernames and scores.
+        // Starting players
         string[] playerNames =
         {
             "Luiz",
@@ -36,12 +35,12 @@ class Program
 
         bool running = true;
 
-        // Main program loop.
+        // Main program loop
         while (running)
         {
             Console.Clear();
 
-            // Scoreboard presentation.
+            // Score board showcase
             Console.WriteLine("Welcome to Victor's Score Board!\n");
             Console.WriteLine();
 
@@ -61,7 +60,7 @@ class Program
             string choice = Console.ReadLine() ?? "";
             choice = choice.ToUpper();
 
-            // Exit option.
+            // End game
             if (choice == "X")
             {
                 running = false;
@@ -72,12 +71,12 @@ class Program
                 );
             }
 
-            // New score option.
+            // New score
             else if (choice == "N")
             {
                 string username;
 
-                // Username validation.
+                // Username verification
                 while (true)
                 {
                     Console.Write("Username: ");
@@ -93,7 +92,7 @@ class Program
                         continue;
                     }
 
-                    // Check if username already exists.
+                    // Check if the username repeats
                     bool usernameExists = false;
 
                     for (int i = 0; i < playerNames.Length; i++)
@@ -119,7 +118,7 @@ class Program
 
                 int newScore;
 
-                // Score validation.
+                // Score verification
                 while (true)
                 {
                     Console.Write("Score: ");
@@ -138,7 +137,7 @@ class Program
                     );
                 }
 
-                // Find the correct position.
+                // Look/Find the right position
                 int position = 9;
 
                 while (position >= 0 &&
@@ -149,7 +148,7 @@ class Program
 
                 position++;
 
-                // Determine if the score qualifies.
+                // Verify the score is good
                 if (position >= 10)
                 {
                     Console.WriteLine();
@@ -159,14 +158,14 @@ class Program
                 }
                 else
                 {
-                    // Shift existing players down.
+                    // Move players down
                     for (int i = 9; i > position; i--)
                     {
                         playerNames[i] = playerNames[i - 1];
                         playerScores[i] = playerScores[i - 1];
                     }
 
-                    // Insert the new player.
+                    // Add new player
                     playerNames[position] = username;
                     playerScores[position] = newScore;
 
@@ -181,7 +180,7 @@ class Program
                 Console.ReadLine();
             }
 
-            // Invalid menu selection.
+            // Invaild Selection
             else
             {
                 Console.WriteLine();
